@@ -36,6 +36,21 @@
         "accent": {
           "type": "string",
           "pattern": "^#[0-9a-fA-F]{6}$"
+        },
+        "banner": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "scene": {
+              "enum": ["desk", "observatory", "greenhouse", "harbor", "ridge", "library", "none"]
+            },
+            "time": {
+              "enum": ["auto", "day", "dusk", "night"]
+            },
+            "seed": {
+              "type": ["string", "integer"]
+            }
+          }
         }
       }
     },

@@ -88,11 +88,14 @@ python3 chronicle.py build ~/my-chronicle/chronicle.json --mode both --out-dir ~
 
 ## Key Features
 
+- **Local Drag-and-Drop Intake Studio (`intake.py` + `templates/intake.html`):** Run `python3 chronicle.py intake --out ~/my-chronicle` to open a zero-upload-to-cloud localhost page where you drop Claude/ChatGPT/Notion `.zip` files, auto-detect local repos, pick your pixel-art world, and digest everything offline.
+- **Bayer-Dithered Pixel-Art Diorama Banners:** 6 procedural, theme-reactive worlds (*Workshop*, *Observatory*, *Glasshouse*, *Harbor*, *Alpine Ridge*, *Reading Room*) rendered with authentic 8×8 ordered dithering, pointer parallax, click particle bursts, and seamless paper/obsidian edge dissolves — zero external images or assets.
+- **Offline Share-as-PNG Studio (`S`):** Export crisp Retina PNGs directly from `file://` with zero CORS or servers — **Social Card (`1200×630`)**, **Monograph Poster (`1080×1350`)**, and per-moment **Moment Card (`1200×675`)** — defaulting to Public-Safe projection with Download PNG and Copy Image.
 - **Zero-dependency streaming parser (`digest.py`):** Handles huge `.zip` exports from Claude, ChatGPT (`mapping` DAG), Claude Code (`~/.claude/projects/**/*.jsonl`), Notion (nested zips), Obsidian Markdown vaults, local Git repos, and GitHub (`gh` CLI).
 - **Bulk-import date recovery (`dates.py`):** Automatically detects and quarantines broken bulk-import timestamp spikes, recovering real dates from inside text and media filenames (`IMG_YYYYMMDD_...`).
 - **Receipt-backed & lockable:** Every moment cites `sources[]`. Add `"locked": true` on any entry you edit by hand and future incremental `--since` updates won't touch it.
 - **Automated privacy guard (`validate.py`):** Fails hard if emails (outside explicit `mailto:` profile links), phone numbers, API tokens, local home paths, or `visibility: "private"` entries survive public projection.
-- **Editorial Monograph UI (`templates/monograph.html`):** Dual archival paper / warm obsidian themes, 3-voice typography (`Newsreader` + `Plus Jakarta Sans` + `JetBrains Mono`), interactive proportional SVG Pulse Strip, Swiss split-rail Timeline with scroll-spy, adaptive `featured` / `parts` / `ledger` Works views, keyboard navigation (`1–3`, `/`, `T`, `P`, `Esc`), and print stylesheet.
+- **Editorial Monograph UI (`templates/monograph.html`):** Dual archival paper / warm obsidian themes, 3-voice typography (`Newsreader` + `Plus Jakarta Sans` + `JetBrains Mono`), interactive proportional SVG Pulse Strip with chapter spotlighting, Swiss split-rail Timeline, adaptive `featured` / `parts` / `ledger` Works views, reading progress hairline, `⌘K` Quick Jump palette, keyboard navigation (`1–3`, `/`, `⌘K`, `S`, `T`, `P`, `Esc`), and print stylesheet.
 
 ---
 
@@ -109,10 +112,13 @@ chronicle/
 ├── engine/
 │   ├── dates.py                  # Date extraction & bulk-import spike quarantine
 │   ├── digest.py                 # Multi-source streaming digester & overlap clusters
+│   ├── intake.py                 # Localhost drag-and-drop Upload Studio server
 │   ├── inspect_source.py         # Read-only verbatim excerpt reader
 │   ├── validate.py               # Schema check, public projection & leak scanner
 │   └── build_site.py             # Single-file HTML compiler
-├── templates/monograph.html      # Zero-framework offline UI template
+├── templates/
+│   ├── intake.html               # Local drag-and-drop upload page with pixel previews
+│   └── monograph.html            # Single-file UI, pixel banner & Share-as-PNG studio
 ├── examples/                     # Neutral synthetic demos (indie-maker, researcher)
 └── tests/test_engine.py          # Automated test suite
 ```

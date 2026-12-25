@@ -137,10 +137,13 @@ Max content width: **`1200px`**, generous horizontal padding (`clamp(20px, 4vw, 
 
 - **Keyboard shortcuts** (inactive while typing in search):
   - `1` / `2` / `3` — Switch lenses
+  - `⌘K` / `Ctrl+K` — Open Quick Jump Command Palette
   - `/` — Focus search
+  - `S` — Open Share-as-PNG Studio (`Social Card 1200×630`, `Monograph Poster 1080×1350`, `Moment Card 1200×675`)
   - `T` — Toggle Light / Dark theme
   - `P` — Toggle Public Preview *(private edition only)*
-  - `Esc` — Clear search / blur / close tooltip
+  - `Esc` — Close modal / clear search / blur
+- **Procedural Pixel-Art Diorama Banner:** Logical `320×96` canvas enlarged crisp with `image-rendering: pixelated`, shaded exclusively with an 8×8 Bayer ordered-dither matrix across muted mineral ramps, bottom 14px dissolving seamlessly into `--bg`. Six switchable worlds (`desk`, `observatory`, `greenhouse`, `harbor`, `ridge`, `library`) react live to Light/Dark mode, pointer parallax, click particle bursts, `prefers-reduced-motion`, and offscreen pausing via `IntersectionObserver`.
 - **Accessibility:** Semantic `<header>`, `<nav>`, `<main>`, `<article>`, `<section>`, `<button>`, visible `:focus-visible` outlines, `aria-pressed` / `aria-selected` / `aria-expanded` states, `prefers-reduced-motion` support, and automatic fallback to `prefers-color-scheme` when no stored choice exists.
 - **Security:** All JSON text is embedded with escaped `</` and rendered strictly via DOM `textContent` / safe element creation — zero raw `innerHTML` interpolation of user content.
 - **Print (`@media print`):** Forces crisp white paper, hides interactive controls/tooltips/search, expands all `Receipts` drawers cleanly, prevents mid-card breaks (`break-inside: avoid`), and stacks lenses cleanly into a printable dossier.

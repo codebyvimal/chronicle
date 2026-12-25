@@ -69,6 +69,9 @@ def render_html(data: dict[str, Any], edition: str) -> str:
         "edition": edition,
         "accent": accent,
     }
+    banner_cfg = (payload.get("theme") or {}).get("banner")
+    if isinstance(banner_cfg, dict):
+        embedded_meta["banner"] = banner_cfg
     if edition == "private":
         embedded_meta["private_label"] = "PRIVATE MIRROR"
         embedded_meta["preview_label"] = "PUBLIC PREVIEW"

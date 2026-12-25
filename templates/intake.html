@@ -1,0 +1,1297 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Chronicle — Intake Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" />
+  <style>
+    :root {
+      --bg: #F6F3EC;
+      --surface: #EFECE3;
+      --surface-elevated: #FAF8F3;
+      --surface-tint: rgba(23, 22, 20, 0.04);
+      --ink: #171614;
+      --ink-2: #4A4640;
+      --ink-muted: #676259;
+      --rule: #DED9CE;
+      --rule-strong: #C2BAA9;
+      --positive: #235C44;
+      --positive-bg: rgba(35, 92, 68, 0.09);
+      --highlight: #9A5A0A;
+      --highlight-bg: rgba(154, 90, 10, 0.10);
+      --friction: #B4432C;
+      --friction-bg: rgba(180, 67, 44, 0.09);
+      --spark: #3C5A78;
+      --spark-bg: rgba(60, 90, 120, 0.09);
+      --font-serif: "Newsreader", "Iowan Old Style", Georgia, serif;
+      --font-sans: "Plus Jakarta Sans", "Inter", ui-sans-serif, system-ui, sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+      --radius: 6px;
+      --radius-sm: 4px;
+    }
+
+    html[data-theme="dark"] {
+      --bg: #121110;
+      --surface: #1A1816;
+      --surface-elevated: #22201C;
+      --surface-tint: rgba(239, 236, 229, 0.055);
+      --ink: #EFECE5;
+      --ink-2: #C2BCB0;
+      --ink-muted: #9A9386;
+      --rule: #2A2824;
+      --rule-strong: #443F37;
+      --positive: #62BA92;
+      --positive-bg: rgba(98, 186, 146, 0.12);
+      --highlight: #E4A858;
+      --highlight-bg: rgba(228, 168, 88, 0.13);
+      --friction: #E67E66;
+      --friction-bg: rgba(230, 126, 102, 0.13);
+      --spark: #86AED4;
+      --spark-bg: rgba(134, 174, 212, 0.12);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    ::selection { background: var(--highlight-bg); color: var(--ink); }
+    html {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      color-scheme: light dark;
+    }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--ink);
+      caret-color: var(--ink);
+      transition: background-color 180ms ease, color 180ms ease;
+    }
+    button, input, select { font: inherit; color: inherit; }
+    :focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+
+    .topbar {
+      border-bottom: 1px solid var(--rule);
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      max-width: 960px;
+      margin: 0 auto;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+    .brand strong { color: var(--ink); font-weight: 500; }
+    .top-right { display: flex; align-items: center; gap: 10px; }
+    .local-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--positive);
+      background: var(--positive-bg);
+      border: 1px solid transparent;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+    .local-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--positive);
+    }
+    .icon-btn {
+      border: 1px solid var(--rule-strong);
+      background: transparent;
+      border-radius: var(--radius-sm);
+      padding: 4px 10px;
+      cursor: pointer;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--ink-2);
+      transition: border-color 140ms ease, background-color 140ms ease;
+    }
+    .icon-btn:hover { border-color: var(--ink); background: var(--surface-tint); }
+
+    .studio-banner-wrap {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+    .studio-banner-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 320 / 64;
+      margin-top: 18px;
+      border-radius: var(--radius);
+      overflow: hidden;
+      background: var(--bg);
+    }
+    .studio-banner-canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+    }
+
+    .wrap {
+      max-width: 912px;
+      margin: 0 auto;
+      padding: 18px 24px 64px;
+    }
+
+    h1 {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: clamp(2.1rem, 4.2vw, 3rem);
+      font-weight: 500;
+      line-height: 1.08;
+      letter-spacing: -0.024em;
+    }
+    .lead {
+      margin: 10px 0 0;
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: clamp(1.05rem, 1.9vw, 1.24rem);
+      color: var(--ink-2);
+      max-width: 60ch;
+    }
+    .privacy-strip {
+      margin: 20px 0 28px;
+      padding: 11px 14px;
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      color: var(--ink-2);
+      flex-wrap: wrap;
+    }
+    .privacy-strip svg { flex-shrink: 0; color: var(--positive); }
+    .privacy-strip strong { color: var(--ink); font-weight: 600; }
+
+    .section {
+      margin-bottom: 32px;
+      padding-top: 24px;
+      border-top: 1px solid var(--rule);
+    }
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+    .section-title {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 1.38rem;
+      font-weight: 500;
+      letter-spacing: -0.015em;
+    }
+    .section-hint {
+      font-size: 12.5px;
+      color: var(--ink-muted);
+    }
+
+    /* Drop zone */
+    .drop-zone {
+      position: relative;
+      border: 1.5px dashed var(--rule-strong);
+      border-radius: var(--radius);
+      background: var(--surface-elevated);
+      padding: clamp(28px, 4.5vw, 44px) 24px;
+      text-align: center;
+      cursor: pointer;
+      transition: border-color 160ms ease, background-color 160ms ease, transform 160ms ease;
+    }
+    .drop-zone:hover, .drop-zone.is-dragover {
+      border-color: var(--ink);
+      background: var(--surface);
+    }
+    .drop-zone.is-dragover { transform: scale(1.005); }
+    .drop-icon {
+      width: 38px;
+      height: 38px;
+      margin: 0 auto 12px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--surface-tint);
+      color: var(--ink-2);
+    }
+    .drop-main {
+      font-family: var(--font-serif);
+      font-size: 1.24rem;
+      font-weight: 500;
+      color: var(--ink);
+    }
+    .drop-sub {
+      margin-top: 6px;
+      font-size: 13px;
+      color: var(--ink-muted);
+    }
+    .drop-formats {
+      margin-top: 14px;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .format-chip {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      padding: 2px 8px;
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      color: var(--ink-2);
+    }
+
+    .upload-progress {
+      display: none;
+      margin-top: 12px;
+      padding: 10px 14px;
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      border-radius: var(--radius-sm);
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--ink-2);
+    }
+    .upload-progress.is-active { display: block; }
+    .prog-track {
+      height: 4px;
+      background: var(--rule);
+      border-radius: 999px;
+      margin-top: 8px;
+      overflow: hidden;
+    }
+    .prog-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--positive);
+      transition: width 120ms ease;
+    }
+
+    /* Queued files */
+    .file-list {
+      margin-top: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .file-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto auto auto;
+      gap: 12px;
+      align-items: center;
+      padding: 11px 14px;
+      background: var(--surface-elevated);
+      border: 1px solid var(--rule);
+      border-radius: var(--radius-sm);
+    }
+    .file-name {
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--ink);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .file-detail {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--ink-muted);
+      margin-top: 2px;
+    }
+    .file-size {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink-muted);
+      white-space: nowrap;
+    }
+    .kind-select {
+      border: 1px solid var(--rule-strong);
+      background: var(--surface);
+      border-radius: var(--radius-sm);
+      padding: 4px 8px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink);
+      cursor: pointer;
+    }
+    .remove-btn {
+      border: 0;
+      background: transparent;
+      color: var(--ink-muted);
+      cursor: pointer;
+      padding: 4px 6px;
+      border-radius: var(--radius-sm);
+      line-height: 1;
+    }
+    .remove-btn:hover { color: var(--friction); background: var(--friction-bg); }
+
+    /* Help disclosure */
+    .guide-details {
+      margin-top: 14px;
+      border: 1px solid var(--rule);
+      border-radius: var(--radius-sm);
+      background: var(--surface-elevated);
+    }
+    .guide-details summary {
+      cursor: pointer;
+      padding: 10px 14px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink-2);
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .guide-details summary::-webkit-details-marker { display: none; }
+    .guide-grid {
+      padding: 0 14px 14px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px 20px;
+      border-top: 1px solid var(--rule);
+      padding-top: 12px;
+      font-size: 12.5px;
+      color: var(--ink-2);
+    }
+    .guide-grid strong { color: var(--ink); display: block; margin-bottom: 2px; }
+
+    /* Local context fields */
+    .field-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .field label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+    .text-input {
+      width: 100%;
+      border: 1px solid var(--rule-strong);
+      background: var(--surface-elevated);
+      border-radius: var(--radius-sm);
+      padding: 9px 12px;
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      color: var(--ink);
+      transition: border-color 140ms ease;
+    }
+    .text-input:focus { outline: none; border-color: var(--ink); }
+    .text-input::placeholder { color: var(--ink-muted); }
+
+    .chip-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .dir-chip {
+      border: 1px solid var(--rule-strong);
+      background: var(--surface-elevated);
+      border-radius: var(--radius-sm);
+      padding: 6px 11px;
+      cursor: pointer;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--ink-2);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 130ms ease;
+    }
+    .dir-chip:hover { border-color: var(--ink); }
+    .dir-chip.is-selected {
+      background: var(--ink);
+      color: var(--bg);
+      border-color: var(--ink);
+    }
+    .dir-chip .chip-meta { opacity: 0.7; font-size: 10.5px; }
+
+    .check-row {
+      margin-top: 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      color: var(--ink-2);
+      cursor: pointer;
+    }
+    .check-row input { width: 16px; height: 16px; accent-color: var(--ink); cursor: pointer; }
+
+    /* Banner picker */
+    .scene-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+      gap: 10px;
+    }
+    .scene-card {
+      border: 1px solid var(--rule);
+      background: var(--surface-elevated);
+      border-radius: var(--radius);
+      padding: 8px;
+      cursor: pointer;
+      text-align: left;
+      transition: border-color 140ms ease, background-color 140ms ease, transform 140ms ease;
+    }
+    .scene-card:hover { border-color: var(--rule-strong); transform: translateY(-1px); }
+    .scene-card.is-selected {
+      border-color: var(--ink);
+      background: var(--surface);
+      box-shadow: 0 0 0 1px var(--ink);
+    }
+    .scene-thumb {
+      display: block;
+      width: 100%;
+      aspect-ratio: 160 / 54;
+      border-radius: 3px;
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+      background: var(--bg);
+    }
+    .scene-auto-box {
+      display: grid;
+      place-items: center;
+      width: 100%;
+      aspect-ratio: 160 / 54;
+      border-radius: 3px;
+      background: var(--surface);
+      border: 1px dashed var(--rule-strong);
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--ink-2);
+    }
+    .scene-name {
+      margin-top: 7px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .scene-caption {
+      font-size: 11px;
+      color: var(--ink-muted);
+      line-height: 1.32;
+      margin-top: 2px;
+    }
+
+    /* Action bar */
+    .error-banner {
+      display: none;
+      margin-bottom: 16px;
+      padding: 11px 14px;
+      border: 1px solid var(--friction);
+      background: var(--friction-bg);
+      color: var(--friction);
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+    }
+    .error-banner.is-visible { display: block; }
+
+    .actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding-top: 24px;
+      border-top: 1px solid var(--rule);
+    }
+    .btn-primary {
+      border: 1px solid var(--ink);
+      background: var(--ink);
+      color: var(--bg);
+      border-radius: var(--radius-sm);
+      padding: 11px 22px;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: opacity 140ms ease, transform 120ms ease;
+    }
+    .btn-primary:hover { opacity: 0.9; }
+    .btn-primary:active { transform: translateY(1px); }
+    .btn-primary:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn-ghost {
+      border: 1px solid var(--rule-strong);
+      background: transparent;
+      color: var(--ink-2);
+      border-radius: var(--radius-sm);
+      padding: 10px 16px;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .btn-ghost:hover { border-color: var(--ink); color: var(--ink); }
+
+    /* Done state */
+    .done-panel {
+      display: none;
+      border: 1px solid var(--rule-strong);
+      background: var(--surface-elevated);
+      border-radius: var(--radius);
+      padding: 36px 28px;
+      text-align: center;
+      margin-top: 12px;
+    }
+    .done-panel.is-visible { display: block; }
+    .done-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--positive);
+      background: var(--positive-bg);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+    .done-stats {
+      margin: 22px auto 0;
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+      flex-wrap: wrap;
+      max-width: 560px;
+    }
+    .done-stat-val {
+      display: block;
+      font-family: var(--font-serif);
+      font-size: 1.9rem;
+      font-weight: 500;
+      color: var(--ink);
+      line-height: 1.1;
+    }
+    .done-stat-lbl {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-muted);
+    }
+
+    @media (max-width: 680px) {
+      .field-grid, .guide-grid { grid-template-columns: 1fr; }
+      .file-row { grid-template-columns: minmax(0, 1fr) auto; }
+      .file-size { display: none; }
+      .studio-banner-frame { aspect-ratio: 320 / 88; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+        <path d="M2 12.5V3.5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v9" />
+        <path d="M14 12.5V3.5a1 1 0 0 0-1-1H9a1 1 0 0 0-1 1v9" />
+        <path d="M1.5 12.5h13" />
+      </svg>
+      <span><strong>Chronicle</strong> Intake Studio</span>
+    </div>
+    <div class="top-right">
+      <span class="local-pill"><span class="local-dot" aria-hidden="true"></span>Localhost Only</span>
+      <button type="button" class="icon-btn" id="theme-toggle">Dark</button>
+    </div>
+  </header>
+
+  <div class="studio-banner-wrap">
+    <div class="studio-banner-frame">
+      <canvas id="studio-banner" class="studio-banner-canvas" width="320" height="64" aria-hidden="true"></canvas>
+    </div>
+  </div>
+
+  <main class="wrap">
+    <div id="intake-form">
+      <h1>Drop your story sources</h1>
+      <p class="lead">Add AI chat exports, notes, or connect your repos. Chronicle digests everything locally into a calm single-file monograph.</p>
+
+      <div class="privacy-strip">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+          <rect x="3" y="7" width="10" height="7" rx="1.5" />
+          <path d="M5 7V5a3 3 0 0 1 6 0v2" />
+        </svg>
+        <span><strong>100% private &amp; offline:</strong> Files stream directly to your local folder (<span id="out-dir-label" style="font-family:var(--font-mono);font-size:11.5px;"></span>). Originals are never modified.</span>
+      </div>
+
+      <section class="section">
+        <div class="section-head">
+          <h2 class="section-title">Exports &amp; Notes</h2>
+          <span class="section-hint">Optional — you can also run from GitHub &amp; local repos alone</span>
+        </div>
+
+        <div class="drop-zone" id="drop-zone" role="button" tabindex="0" aria-label="Drop export files or click to browse">
+          <input type="file" id="file-input" multiple accept=".zip,.json,.jsonl,.md,.markdown,.txt,.csv" hidden />
+          <div class="drop-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 15V4" />
+              <path d="m7 9 5-5 5 5" />
+              <path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" />
+            </svg>
+          </div>
+          <div class="drop-main">Drop .zip exports here, or click to browse</div>
+          <div class="drop-sub">No need to unzip — nested Notion zips and huge ChatGPT/Claude archives work as-is.</div>
+          <div class="drop-formats">
+            <span class="format-chip">Claude .zip</span>
+            <span class="format-chip">ChatGPT .zip</span>
+            <span class="format-chip">Notion .zip</span>
+            <span class="format-chip">conversations.json</span>
+            <span class="format-chip">.jsonl</span>
+            <span class="format-chip">.md / .csv</span>
+          </div>
+        </div>
+
+        <div class="upload-progress" id="upload-progress" aria-live="polite">
+          <span id="upload-progress-text">Uploading…</span>
+          <div class="prog-track"><div class="prog-fill" id="prog-fill"></div></div>
+        </div>
+
+        <div class="file-list" id="file-list"></div>
+
+        <details class="guide-details">
+          <summary>
+            <span>Where do I export my data?</span>
+            <span style="font-family:var(--font-mono);font-size:11px;color:var(--ink-muted);">Guide</span>
+          </summary>
+          <div class="guide-grid">
+            <div><strong>Claude</strong>Settings → Privacy → Export Data → email link downloads a <code>.zip</code>.</div>
+            <div><strong>ChatGPT</strong>Settings → Data Controls → Export Data → drop the received <code>.zip</code> directly.</div>
+            <div><strong>Notion</strong>Settings → Export all workspace content (Markdown &amp; CSV). Nested zips work automatically.</div>
+            <div><strong>Obsidian / Local Notes</strong>Skip zipping if you prefer — enter your vault folder path below.</div>
+          </div>
+        </details>
+      </section>
+
+      <section class="section">
+        <div class="section-head">
+          <h2 class="section-title">Repositories &amp; Local Folders</h2>
+          <span class="section-hint">Auto-detected from your machine</span>
+        </div>
+
+        <div class="field-grid">
+          <div class="field">
+            <label for="gh-user">GitHub Username</label>
+            <input type="text" id="gh-user" class="text-input" placeholder="e.g. octocat" autocomplete="off" />
+          </div>
+          <div class="field">
+            <label for="notes-dir">Local Notes / Obsidian Folder (optional)</label>
+            <input type="text" id="notes-dir" class="text-input" placeholder="e.g. ~/Documents/Obsidian" autocomplete="off" />
+          </div>
+        </div>
+
+        <div id="detected-git-wrap" style="margin-top:16px;display:none;">
+          <div style="font-size:12.5px;font-weight:500;margin-bottom:4px;">Detected Code Folders</div>
+          <div class="chip-group" id="git-chips"></div>
+        </div>
+
+        <div class="field" style="margin-top:14px;">
+          <label for="extra-git-dir">Extra Local Repo Folder (optional)</label>
+          <input type="text" id="extra-git-dir" class="text-input" placeholder="e.g. ~/Code" autocomplete="off" />
+        </div>
+
+        <label class="check-row" id="cc-row" style="display:none;">
+          <input type="checkbox" id="cc-check" checked />
+          <span id="cc-label">Include local Claude Code sessions</span>
+        </label>
+      </section>
+
+      <section class="section">
+        <div class="section-head">
+          <h2 class="section-title">Pixel-Art Banner World</h2>
+          <span class="section-hint">Switchable anytime in the compiled monograph</span>
+        </div>
+        <div class="scene-grid" id="scene-grid"></div>
+      </section>
+
+      <div class="error-banner" id="error-banner" role="alert"></div>
+
+      <div class="actions">
+        <button type="button" class="btn-ghost" id="cancel-btn">Cancel</button>
+        <button type="button" class="btn-primary" id="submit-btn">
+          <span id="submit-label">Start with GitHub &amp; Local Repos</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 12h14" /><path d="m12 5 7 7-7 7" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="done-panel" id="done-panel">
+      <div class="done-badge">Digest Ready</div>
+      <h1 style="font-size:clamp(1.8rem,3.5vw,2.4rem);">Sources digested locally</h1>
+      <p class="lead" style="margin:10px auto 0;">Return to your coding agent — it now has everything needed to synthesize your Chronicle and compile both editions.</p>
+      <div class="done-stats" id="done-stats"></div>
+    </div>
+  </main>
+
+  <script id="intake-config" type="application/json">/*__INTAKE_CONFIG__*/</script>
+  <script>
+    (function () {
+      "use strict";
+
+      const CFG = JSON.parse(document.getElementById("intake-config").textContent || "{}");
+      const TOKEN = CFG.token || "";
+      const DEFAULTS = CFG.defaults || {};
+      const SCENES = CFG.scenes || [];
+      const KINDS = CFG.kinds || [];
+
+      const state = {
+        files: [],
+        selectedGitDirs: new Set((DEFAULTS.git_dirs || []).slice(0, 2).map(d => d.path)),
+        bannerScene: "auto",
+        dark: false,
+      };
+
+      // Theme toggle
+      const themeBtn = document.getElementById("theme-toggle");
+      function applyTheme(mode) {
+        state.dark = mode === "dark";
+        document.documentElement.setAttribute("data-theme", mode);
+        themeBtn.textContent = state.dark ? "Light" : "Dark";
+        renderAllPixelArt();
+      }
+      const sysDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+      themeBtn.addEventListener("click", () => applyTheme(state.dark ? "light" : "dark"));
+
+      // Compact Bayer-dithered pixel-art thumbnail & banner renderer
+      const B8 = [
+         0,32, 8,40, 2,34,10,42,
+        48,16,56,24,50,18,58,26,
+        12,44, 4,36,14,46, 6,38,
+        60,28,52,20,62,30,54,22,
+         3,35,11,43, 1,33, 9,41,
+        51,19,59,27,49,17,57,25,
+        15,47, 7,39,13,45, 5,37,
+        63,31,55,23,61,29,53,21
+      ];
+      function hexRgb(h) {
+        const n = parseInt(h.slice(1), 16);
+        return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+      }
+      function drawMiniScene(canvas, scene, dark, t) {
+        const W = canvas.width, H = canvas.height;
+        const ctx = canvas.getContext("2d");
+        const img = ctx.createImageData(W, H);
+        const d = img.data;
+        const bg = hexRgb(dark ? "#121110" : "#F6F3EC");
+        const ramps = {
+          desk: dark ? ["#191a28","#26283c","#3a3748","#6b4b38","#d99543","#f7cc78"] : ["#b8c7d4","#d8d6c8","#e8d8bc","#b58d67","#7f5c41","#f4c973"],
+          observatory: dark ? ["#101524","#1a243d","#2c3a59","#49566e","#8ca2bd","#f1c46d"] : ["#86a5c2","#b8cbd8","#dde1dc","#8e9d87","#5e6d5d","#f0dfb8"],
+          greenhouse: dark ? ["#131d1d","#1e2f2b","#2e4c3f","#486e54","#8ea17e","#f3c66a"] : ["#c8d8cf","#dfe6da","#f0ead8","#82a37d","#4c7051","#c47451"],
+          harbor: dark ? ["#11192a","#1c2c44","#2b445e","#4f6b7d","#d9c9b2","#f5be63"] : ["#9dbbd0","#c6d7de","#eadfcb","#4d7994","#7fa2b4","#c45a46"],
+          ridge: dark ? ["#121622","#20263a","#323a52","#4e556a","#8d684c","#f4a950"] : ["#9eb6ca","#c8d4d8","#e5dfd3","#8f9ca6","#5d6b66","#d38a4c"],
+          library: dark ? ["#1c1512","#2c211b","#463428","#6c4e38","#c98f4a","#f6cf7f"] : ["#d9cdb8","#c3ae90","#9f815f","#71553b","#4f6d5a","#c99b4d"],
+        };
+        const pal = (ramps[scene] || ramps.desk).map(hexRgb);
+        const set = (x, y, c) => {
+          x |= 0; y |= 0;
+          if (x < 0 || y < 0 || x >= W || y >= H) return;
+          const i = (y * W + x) * 4;
+          d[i] = c[0]; d[i+1] = c[1]; d[i+2] = c[2]; d[i+3] = 255;
+        };
+        const fill = (x0, y0, w, h, c) => {
+          for (let y = y0; y < y0 + h; y++) for (let x = x0; x < x0 + w; x++) set(x, y, c);
+        };
+        const bayerSky = (maxY, stops) => {
+          for (let y = 0; y < maxY; y++) {
+            const p = (y / Math.max(1, maxY - 1)) * (stops.length - 1);
+            const i = Math.floor(p), f = p - i;
+            for (let x = 0; x < W; x++) {
+              const thr = B8[((y & 7) << 3) | (x & 7)] / 64;
+              set(x, y, stops[Math.min(stops.length - 1, f > thr ? i + 1 : i)]);
+            }
+          }
+        };
+
+        bayerSky(H, pal.slice(0, 3));
+        // Stars / clouds (clean restrained count)
+        if (dark) {
+          const starCount = Math.min(26, Math.floor(W / 10));
+          for (let i = 0; i < starCount; i++) {
+            const sx = (i * 37 + 13) % W;
+            const sy = (i * 19 + 7) % Math.floor(H * 0.45);
+            if ((i + Math.floor(t * 2)) % 5 !== 0) set(sx, sy, pal[5]);
+          }
+        } else {
+          const cloudCount = 3;
+          for (let i = 0; i < cloudCount; i++) {
+            const cx = ((i * Math.floor(W / cloudCount) + 18) + Math.floor(t * 2)) % W;
+            const cy = 10 + (i % 2) * 8;
+            fill(cx, cy, 20, 3, pal[2]);
+            fill(cx + 4, cy - 2, 11, 2, pal[2]);
+          }
+        }
+        // Horizon silhouette per scene
+        const mid = Math.floor(H * 0.62);
+        if (scene === "observatory") {
+          for (let x = 0; x < W; x++) {
+            const hy = Math.floor(mid + Math.sin(x * 0.04) * 6 + Math.cos(x * 0.017) * 5);
+            for (let y = hy; y < H; y++) set(x, y, pal[y < hy + 6 ? 3 : 2]);
+          }
+          const dx = Math.floor(W * 0.62);
+          fill(dx - 8, mid - 11, 16, 14, pal[4]);
+          fill(dx - 6, mid - 16, 12, 6, pal[4]);
+          fill(dx + 1, mid - 14, 3, 5, pal[0]);
+          fill(dx - 16, mid - 6, 8, 9, pal[3]);
+          fill(dx - 14, mid - 3, 2, 2, pal[5]);
+          fill(dx - 11, mid - 3, 2, 2, pal[5]);
+        } else if (scene === "harbor") {
+          const wy = Math.floor(H * 0.56);
+          for (let y = wy; y < H; y++) {
+            for (let x = 0; x < W; x++) {
+              const wave = Math.sin(x * 0.14 + t * 2 + y * 0.4) > 0.72;
+              set(x, y, wave && y % 2 === 0 ? pal[4] : pal[y % 3 === 0 ? 2 : 1]);
+            }
+          }
+          const lx = Math.floor(W * 0.74);
+          fill(lx - 14, wy - 4, 28, 6, pal[2]);
+          fill(lx - 3, wy - 20, 6, 17, pal[4]);
+          fill(lx - 3, wy - 15, 6, 4, pal[5]);
+          fill(lx - 2, wy - 22, 4, 3, pal[5]);
+          // Pier
+          fill(0, wy + 5, Math.floor(W * 0.45), 3, pal[3]);
+          for (let px = 8; px < W * 0.45; px += 18) fill(px, wy + 8, 3, 8, pal[1]);
+        } else if (scene === "ridge") {
+          for (let x = 0; x < W; x++) {
+            const p1 = Math.floor(mid - 8 - Math.abs(Math.sin(x * 0.025 + 0.4)) * 18);
+            const p2 = Math.floor(mid + 2 - Math.abs(Math.sin(x * 0.04 + 1.8)) * 10);
+            for (let y = p1; y < H; y++) set(x, y, pal[1]);
+            for (let y = p2; y < H; y++) set(x, y, pal[2]);
+          }
+          const cx = Math.floor(W * 0.34);
+          fill(cx - 8, mid + 3, 12, 7, pal[4]);
+          fill(cx + 12, mid + 7, 4, 3, pal[5]);
+          if (Math.floor(t * 4) % 2 === 0) set(cx + 13, mid + 4, pal[5]);
+        } else if (scene === "greenhouse") {
+          fill(0, H - 14, W, 14, pal[2]);
+          for (let x = 14; x < W - 14; x += 26) {
+            fill(x, 6, 2, H - 18, pal[3]);
+            fill(x - 10, H - 22, 18, 8, pal[4]);
+            fill(x - 6, H - 28, 10, 6, pal[3]);
+          }
+          fill(Math.floor(W * 0.3), 14, 3, 3, pal[5]);
+          fill(Math.floor(W * 0.7), 16, 3, 3, pal[5]);
+        } else if (scene === "library") {
+          fill(0, H - 12, W, 12, pal[2]);
+          for (let x = 8; x < W - 8; x += 48) {
+            fill(x, 8, 36, H - 20, pal[1]);
+            for (let sy = 14; sy < H - 22; sy += 10) {
+              fill(x + 2, sy + 7, 32, 2, pal[3]);
+              for (let bx = x + 3; bx < x + 32; bx += 5) {
+                fill(bx, sy, 3, 7, pal[(bx + sy) % 3 === 0 ? 4 : 5]);
+              }
+            }
+          }
+          fill(Math.floor(W * 0.5) - 6, H - 20, 12, 8, pal[5]);
+        } else {
+          // desk — cozy window silhouette + monitor + lamp + mug
+          const wx0 = Math.floor(W * 0.14), wx1 = Math.floor(W * 0.62);
+          fill(wx0 - 2, 6, (wx1 - wx0) + 4, H - 20, pal[2]);
+          for (let x = wx0; x < wx1; x++) {
+            const hy = Math.floor(H - 22 - Math.sin(x * 0.05) * 4);
+            for (let y = hy; y < H - 14; y++) set(x, y, pal[1]);
+          }
+          fill(wx0, 8, wx1 - wx0, H - 22 - 14, pal[0]);
+          fill(Math.floor((wx0 + wx1) / 2), 6, 2, H - 20, pal[2]);
+          fill(0, H - 14, W, 14, pal[3]);
+          fill(0, H - 16, W, 2, pal[4]);
+          const mx = Math.floor(W * 0.44);
+          fill(mx, H - 36, 28, 18, pal[1]);
+          fill(mx + 2, H - 34, 24, 14, pal[0]);
+          fill(mx + 4, H - 31, 12, 1, pal[5]);
+          fill(mx + 4, H - 28, 16, 1, pal[4]);
+          fill(mx + 4, H - 25, 8, 1, pal[5]);
+          fill(mx + 12, H - 18, 4, 2, pal[1]);
+          // Lamp & mug
+          fill(mx - 18, H - 30, 2, 14, pal[4]);
+          fill(mx - 22, H - 33, 10, 4, pal[5]);
+          fill(mx + 38, H - 22, 6, 6, pal[4]);
+          if (Math.floor(t * 2) % 2 === 0) set(mx + 40, H - 26, pal[5]);
+        }
+
+        // Bottom Bayer dissolve into page bg
+        const fadeH = Math.max(8, Math.floor(H * 0.2));
+        for (let y = H - fadeH; y < H; y++) {
+          const p = (y - (H - fadeH)) / fadeH;
+          for (let x = 0; x < W; x++) {
+            const thr = B8[((y & 7) << 3) | (x & 7)] / 64;
+            if (p > thr) set(x, y, bg);
+          }
+        }
+        ctx.putImageData(img, 0, 0);
+      }
+
+      const bannerCanvas = document.getElementById("studio-banner");
+      const thumbMap = [];
+      function renderAllPixelArt(t = 0) {
+        const activeScene = state.bannerScene === "auto" ? "desk" : state.bannerScene;
+        drawMiniScene(bannerCanvas, activeScene, state.dark, t);
+        for (const item of thumbMap) drawMiniScene(item.canvas, item.id, state.dark, 0);
+      }
+
+      // Initialize UI
+      document.getElementById("out-dir-label").textContent = CFG.out_dir || "";
+      const ghInput = document.getElementById("gh-user");
+      if (DEFAULTS.github_user) ghInput.value = DEFAULTS.github_user;
+      if (DEFAULTS.note_dirs && DEFAULTS.note_dirs.length) {
+        document.getElementById("notes-dir").value = DEFAULTS.note_dirs[0];
+      }
+
+      if (DEFAULTS.git_dirs && DEFAULTS.git_dirs.length) {
+        document.getElementById("detected-git-wrap").style.display = "block";
+        const chipsEl = document.getElementById("git-chips");
+        for (const g of DEFAULTS.git_dirs) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "dir-chip" + (state.selectedGitDirs.has(g.path) ? " is-selected" : "");
+          btn.textContent = g.path + " ";
+          const meta = document.createElement("span");
+          meta.className = "chip-meta";
+          meta.textContent = `(${g.repos} repos)`;
+          btn.appendChild(meta);
+          btn.addEventListener("click", () => {
+            if (state.selectedGitDirs.has(g.path)) state.selectedGitDirs.delete(g.path);
+            else state.selectedGitDirs.add(g.path);
+            btn.classList.toggle("is-selected", state.selectedGitDirs.has(g.path));
+            updateSubmitLabel();
+          });
+          chipsEl.appendChild(btn);
+        }
+      }
+
+      if (DEFAULTS.claude_code && DEFAULTS.claude_code.path) {
+        document.getElementById("cc-row").style.display = "flex";
+        document.getElementById("cc-label").textContent =
+          `Include local Claude Code sessions (${DEFAULTS.claude_code.sessions} found in ~/.claude/projects)`;
+      }
+
+      // Scene picker cards
+      const sceneGrid = document.getElementById("scene-grid");
+      for (const sc of SCENES) {
+        const card = document.createElement("button");
+        card.type = "button";
+        card.className = "scene-card" + (sc.id === state.bannerScene ? " is-selected" : "");
+        card.setAttribute("aria-pressed", sc.id === state.bannerScene ? "true" : "false");
+
+        if (sc.id === "auto") {
+          const box = document.createElement("div");
+          box.className = "scene-auto-box";
+          box.textContent = "AUTO MATCH";
+          card.appendChild(box);
+        } else {
+          const c = document.createElement("canvas");
+          c.className = "scene-thumb";
+          c.width = 160;
+          c.height = 54;
+          card.appendChild(c);
+          thumbMap.push({ id: sc.id, canvas: c });
+        }
+
+        const nm = document.createElement("div");
+        nm.className = "scene-name";
+        nm.textContent = sc.label;
+        const cap = document.createElement("div");
+        cap.className = "scene-caption";
+        cap.textContent = sc.caption;
+        card.appendChild(nm);
+        card.appendChild(cap);
+
+        card.addEventListener("click", () => {
+          state.bannerScene = sc.id;
+          sceneGrid.querySelectorAll(".scene-card").forEach(el => {
+            el.classList.remove("is-selected");
+            el.setAttribute("aria-pressed", "false");
+          });
+          card.classList.add("is-selected");
+          card.setAttribute("aria-pressed", "true");
+          renderAllPixelArt(0);
+        });
+        sceneGrid.appendChild(card);
+      }
+
+      applyTheme(sysDark ? "dark" : "light");
+
+      // Subtle animated banner loop
+      let animT = 0;
+      const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (!reduced) {
+        setInterval(() => {
+          animT += 0.25;
+          const activeScene = state.bannerScene === "auto" ? "desk" : state.bannerScene;
+          drawMiniScene(bannerCanvas, activeScene, state.dark, animT);
+        }, 420);
+      }
+
+      function showError(msg) {
+        const el = document.getElementById("error-banner");
+        if (!msg) { el.classList.remove("is-visible"); el.textContent = ""; return; }
+        el.textContent = msg;
+        el.classList.add("is-visible");
+      }
+
+      function fmtBytes(n) {
+        if (n < 1024) return n + " B";
+        if (n < 1024 * 1024) return (n / 1024).toFixed(1) + " KB";
+        return (n / (1024 * 1024)).toFixed(1) + " MB";
+      }
+
+      function updateSubmitLabel() {
+        const lbl = document.getElementById("submit-label");
+        const count = state.files.length;
+        if (count > 0) {
+          lbl.textContent = `Digest ${count} Source${count === 1 ? "" : "s"} & Build Chronicle`;
+        } else {
+          lbl.textContent = "Start with GitHub & Local Repos";
+        }
+      }
+
+      function renderFileList() {
+        const list = document.getElementById("file-list");
+        list.textContent = "";
+        for (const f of state.files) {
+          const row = document.createElement("div");
+          row.className = "file-row";
+
+          const info = document.createElement("div");
+          info.style.minWidth = "0";
+          const nm = document.createElement("div");
+          nm.className = "file-name";
+          nm.textContent = f.filename;
+          const dt = document.createElement("div");
+          dt.className = "file-detail";
+          dt.textContent = f.detail || "";
+          info.appendChild(nm);
+          info.appendChild(dt);
+
+          const sz = document.createElement("div");
+          sz.className = "file-size";
+          sz.textContent = fmtBytes(f.size);
+
+          const sel = document.createElement("select");
+          sel.className = "kind-select";
+          sel.setAttribute("aria-label", `Source type for ${f.filename}`);
+          for (const k of KINDS) {
+            const opt = document.createElement("option");
+            opt.value = k.id;
+            opt.textContent = k.label;
+            if (k.id === f.kind) opt.selected = true;
+            sel.appendChild(opt);
+          }
+          sel.addEventListener("change", async () => {
+            const res = await fetch(`/api/files/${encodeURIComponent(f.id)}/kind`, {
+              method: "POST",
+              headers: { "Content-Type": "application/json", "X-Chronicle-Token": TOKEN },
+              body: JSON.stringify({ kind: sel.value }),
+            });
+            if (res.ok) f.kind = sel.value;
+          });
+
+          const rm = document.createElement("button");
+          rm.type = "button";
+          rm.className = "remove-btn";
+          rm.setAttribute("aria-label", `Remove ${f.filename}`);
+          rm.textContent = "×";
+          rm.addEventListener("click", async () => {
+            const res = await fetch(`/api/files/${encodeURIComponent(f.id)}`, {
+              method: "DELETE",
+              headers: { "X-Chronicle-Token": TOKEN },
+            });
+            if (res.ok) {
+              state.files = state.files.filter(x => x.id !== f.id);
+              renderFileList();
+              updateSubmitLabel();
+            }
+          });
+
+          row.appendChild(info);
+          row.appendChild(sz);
+          row.appendChild(sel);
+          row.appendChild(rm);
+          list.appendChild(row);
+        }
+        updateSubmitLabel();
+      }
+
+      function uploadFile(file, idx, total) {
+        return new Promise((resolve, reject) => {
+          const progWrap = document.getElementById("upload-progress");
+          const progText = document.getElementById("upload-progress-text");
+          const progFill = document.getElementById("prog-fill");
+          progWrap.classList.add("is-active");
+          progText.textContent = `Streaming ${idx + 1}/${total}: ${file.name} (${fmtBytes(file.size)})`;
+          progFill.style.width = "0%";
+
+          const xhr = new XMLHttpRequest();
+          xhr.open("POST", "/api/upload", true);
+          xhr.setRequestHeader("Content-Type", "application/octet-stream");
+          xhr.setRequestHeader("X-Chronicle-Token", TOKEN);
+          xhr.setRequestHeader("X-Filename", encodeURIComponent(file.name));
+          xhr.upload.onprogress = (ev) => {
+            if (ev.lengthComputable) {
+              progFill.style.width = Math.round((ev.loaded / ev.total) * 100) + "%";
+            }
+          };
+          xhr.onload = () => {
+            try {
+              const data = JSON.parse(xhr.responseText || "{}");
+              if (xhr.status >= 200 && xhr.status < 300 && data.ok) resolve(data);
+              else reject(new Error(data.error || `Upload failed (${xhr.status})`));
+            } catch (e) {
+              reject(e);
+            }
+          };
+          xhr.onerror = () => reject(new Error(`Network error uploading ${file.name}`));
+          xhr.send(file);
+        });
+      }
+
+      async function handleFiles(fileList) {
+        showError("");
+        const arr = Array.from(fileList || []);
+        if (!arr.length) return;
+        for (let i = 0; i < arr.length; i++) {
+          try {
+            const rec = await uploadFile(arr[i], i, arr.length);
+            state.files.push(rec);
+            renderFileList();
+          } catch (err) {
+            showError(String(err.message || err));
+          }
+        }
+        document.getElementById("upload-progress").classList.remove("is-active");
+      }
+
+      const dropZone = document.getElementById("drop-zone");
+      const fileInput = document.getElementById("file-input");
+      dropZone.addEventListener("click", () => fileInput.click());
+      dropZone.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); fileInput.click(); }
+      });
+      fileInput.addEventListener("change", () => {
+        handleFiles(fileInput.files);
+        fileInput.value = "";
+      });
+      ["dragenter", "dragover"].forEach(ev => {
+        dropZone.addEventListener(ev, (e) => {
+          e.preventDefault();
+          dropZone.classList.add("is-dragover");
+        });
+      });
+      ["dragleave", "drop"].forEach(ev => {
+        dropZone.addEventListener(ev, (e) => {
+          e.preventDefault();
+          dropZone.classList.remove("is-dragover");
+        });
+      });
+      dropZone.addEventListener("drop", (e) => handleFiles(e.dataTransfer && e.dataTransfer.files));
+
+      document.getElementById("cancel-btn").addEventListener("click", async () => {
+        try {
+          await fetch("/api/cancel", { method: "POST", headers: { "X-Chronicle-Token": TOKEN } });
+        } catch (_) {}
+        document.getElementById("intake-form").innerHTML =
+          '<div class="done-panel is-visible"><h1 style="font-size:1.8rem;">Intake cancelled</h1><p class="lead" style="margin:8px auto 0;">You can close this tab and run Chronicle whenever you are ready.</p></div>';
+      });
+
+      document.getElementById("submit-btn").addEventListener("click", async () => {
+        showError("");
+        const btn = document.getElementById("submit-btn");
+        const origLbl = document.getElementById("submit-label").textContent;
+        btn.disabled = true;
+        document.getElementById("submit-label").textContent = "Digesting sources…";
+
+        const gitDirs = Array.from(state.selectedGitDirs);
+        const extraGit = document.getElementById("extra-git-dir").value.trim();
+        if (extraGit && !gitDirs.includes(extraGit)) gitDirs.push(extraGit);
+
+        const notesDirs = [];
+        const nd = document.getElementById("notes-dir").value.trim();
+        if (nd) notesDirs.push(nd);
+
+        const ccCheck = document.getElementById("cc-check");
+        const includeCC = Boolean(DEFAULTS.claude_code && ccCheck && ccCheck.checked);
+
+        try {
+          const res = await fetch("/api/finish", {
+            method: "POST",
+            headers: { "Content-Type": "application/json", "X-Chronicle-Token": TOKEN },
+            body: JSON.stringify({
+              github_user: ghInput.value.trim().replace(/^@/, ""),
+              git_dirs: gitDirs,
+              notes_dirs: notesDirs,
+              include_claude_code: includeCC,
+              banner_scene: state.bannerScene,
+            }),
+          });
+          const data = await res.json();
+          if (!res.ok || !data.ok) {
+            throw new Error(data.error || "Digest failed.");
+          }
+          document.getElementById("intake-form").style.display = "none";
+          const stats = data.counts || {};
+          const statsEl = document.getElementById("done-stats");
+          statsEl.textContent = "";
+          const pairs = [
+            ["Chats", stats.chats_total || 0],
+            ["Notes", stats.notes_total || 0],
+            ["Repos", (stats.repos_local || 0) + (stats.repos_github || 0)],
+            ["Clusters", stats.overlap_clusters || 0],
+          ];
+          for (const [label, val] of pairs) {
+            const box = document.createElement("div");
+            const v = document.createElement("span");
+            v.className = "done-stat-val";
+            v.textContent = String(val);
+            const l = document.createElement("span");
+            l.className = "done-stat-lbl";
+            l.textContent = label;
+            box.appendChild(v);
+            box.appendChild(l);
+            statsEl.appendChild(box);
+          }
+          document.getElementById("done-panel").classList.add("is-visible");
+        } catch (err) {
+          showError(String(err.message || err));
+          btn.disabled = false;
+          document.getElementById("submit-label").textContent = origLbl;
+        }
+      });
+
+      updateSubmitLabel();
+    })();
+  </script>
+</body>
+</html>

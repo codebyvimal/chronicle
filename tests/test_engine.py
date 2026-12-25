@@ -7,7 +7,11 @@ import json
 import subprocess
 import sys
 import tempfile
+import threading
 import unittest
+import urllib.error
+import urllib.parse
+import urllib.request
 import zipfile
 from pathlib import Path
 
@@ -18,6 +22,7 @@ from engine.build_site import build_site, render_html
 from engine.dates import detect_bulk_import_dates, extract_in_text_dates, parse_iso_date, recover_note_date
 from engine.digest import run_digest
 from engine.inspect_source import inspect_ids
+from engine.intake import IntakeServer, detect_source_kind
 from engine.validate import load_json, project_public, validate_chronicle
 
 
@@ -174,9 +179,11 @@ class ValidationAndBuildTests(unittest.TestCase):
                 written = build_site(ex, mode="both", out_dir=Path(tmp) / slug)
                 for ed, fp in written.items():
                     html = fp.read_text(encoding="utf-8")
-                    self.assertLess(len(html.encode("utf-8")), 120_000)
+                    self.assertLess(len(html.encode("utf-8")), 220_000)
                     self.assertNotIn("/*__CHRONICLE_DATA__*/", html)
                     self.assertNotIn("/*__CHRONICLE_META__*/", html)
+                    self.assertIn("banner-canvas", html)
+                    self.assertIn("share-preview", html)
 
             # Public indie-maker strips private moment, private quote, private work, private stat, and override
             im_pub = (Path(tmp) / "indie-maker" / "chronicle.public.html").read_text(encoding="utf-8")
@@ -219,6 +226,153 @@ class ValidationAndBuildTests(unittest.TestCase):
         doc["moments"][0]["date"] = "2026-13-40"
         errs, _ = validate_chronicle(doc)
         self.assertGreaterEqual(len(errs), 3)
+
+    def test_theme_banner_validation(self) -> None:
+        doc = load_json(str(ROOT / "examples" / "researcher.chronicle.json"))
+        for valid_scene in ("desk", "observatory", "greenhouse", "harbor", "ridge", "library", "none"):
+            d = copy.deepcopy(doc)
+            d["theme"] = {"default_mode": "dark", "banner": {"scene": valid_scene, "time": "auto", "seed": "42"}}
+            errs, _ = validate_chronicle(d)
+            self.assertEqual(errs, [], f"Valid scene rejected: {valid_scene}: {errs}")
+        bad = copy.deepcopy(doc)
+        bad["theme"] = {"banner": {"scene": "volcano", "time": "midnight"}}
+        errs, _ = validate_chronicle(bad)
+        self.assertGreaterEqual(len(errs), 2)
+
+
+class IntakeStudioTests(unittest.TestCase):
+    def test_detect_source_kind(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            td = Path(tmp)
+            claude_zip = td / "claude-export.zip"
+            with zipfile.ZipFile(claude_zip, "w") as zf:
+                zf.writestr("conversations.json", json.dumps([{"chat_messages": [{"sender": "human", "text": "hi"}]}]))
+            self.assertEqual(detect_source_kind(claude_zip)[0], "claude")
+
+            cgpt_zip = td / "openai.zip"
+            with zipfile.ZipFile(cgpt_zip, "w") as zf:
+                zf.writestr("conversations.json", json.dumps([{"create_time": 1770000000, "mapping": {}}]))
+            self.assertEqual(detect_source_kind(cgpt_zip)[0], "chatgpt")
+
+            notion_zip = td / "notion.zip"
+            inner = td / "inner.zip"
+            with zipfile.ZipFile(inner, "w") as izf:
+                izf.writestr("page.md", "# Hello")
+            with zipfile.ZipFile(notion_zip, "w") as zf:
+                zf.write(inner, arcname="ExportBlock.zip")
+            self.assertEqual(detect_source_kind(notion_zip)[0], "notes")
+
+            gh_json = td / "repos.json"
+            gh_json.write_text(json.dumps([{"nameWithOwner": "alice/demo", "stargazerCount": 4}]), encoding="utf-8")
+            self.assertEqual(detect_source_kind(gh_json)[0], "github-json")
+
+            md_file = td / "journal.md"
+            md_file.write_text("March 12, 2026\nGood day.", encoding="utf-8")
+            self.assertEqual(detect_source_kind(md_file)[0], "notes")
+
+    def test_intake_http_roundtrip(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            td = Path(tmp)
+            out_dir = td / "out"
+            srv = IntakeServer(out_dir, port=0, defaults={"github_user": "", "claude_code": None, "git_dirs": [], "note_dirs": []})
+            t = threading.Thread(target=srv.serve_forever, kwargs={"poll_interval": 0.05}, daemon=True)
+            t.start()
+            base = srv.url().rstrip("/")
+            try:
+                # 1. GET / serves intake HTML with token injected & placeholder replaced
+                with urllib.request.urlopen(base + "/") as resp:
+                    html = resp.read().decode("utf-8")
+                self.assertEqual(resp.status, 200)
+                self.assertNotIn("/*__INTAKE_CONFIG__*/", html)
+                self.assertIn(srv.session_token, html)
+
+                # 2. Upload without token must fail 403
+                bad_req = urllib.request.Request(base + "/api/upload", data=b"hello", method="POST", headers={"Content-Length": "5", "X-Filename": "a.md"})
+                with self.assertRaises(urllib.error.HTTPError) as ctx:
+                    urllib.request.urlopen(bad_req)
+                self.assertEqual(ctx.exception.code, 403)
+
+                # 3. Upload synthetic Claude zip
+                buf_path = td / "claude.zip"
+                with zipfile.ZipFile(buf_path, "w") as zf:
+                    zf.writestr("conversations.json", json.dumps([{
+                        "uuid": "c-1",
+                        "name": "Pixel banner sketch",
+                        "created_at": "2026-04-01T10:00:00Z",
+                        "chat_messages": [{"sender": "human", "text": "Designing a Bayer dithered pixel art banner."}],
+                    }]))
+                payload = buf_path.read_bytes()
+                up_req = urllib.request.Request(
+                    base + "/api/upload",
+                    data=payload,
+                    method="POST",
+                    headers={
+                        "Content-Type": "application/octet-stream",
+                        "Content-Length": str(len(payload)),
+                        "X-Chronicle-Token": srv.session_token,
+                        "X-Filename": urllib.parse.quote("claude.zip"),
+                    },
+                )
+                with urllib.request.urlopen(up_req) as resp:
+                    up_data = json.loads(resp.read().decode("utf-8"))
+                self.assertTrue(up_data["ok"])
+                self.assertEqual(up_data["kind"], "claude")
+                fid = up_data["id"]
+
+                # 4. Upload a markdown note and override its kind check
+                md_bytes = b"Written April 1, 2026\nWorking on the pixel art banner today.\n"
+                md_req = urllib.request.Request(
+                    base + "/api/upload",
+                    data=md_bytes,
+                    method="POST",
+                    headers={
+                        "Content-Type": "application/octet-stream",
+                        "Content-Length": str(len(md_bytes)),
+                        "X-Chronicle-Token": srv.session_token,
+                        "X-Filename": "note.md",
+                    },
+                )
+                with urllib.request.urlopen(md_req) as resp:
+                    md_data = json.loads(resp.read().decode("utf-8"))
+                self.assertEqual(md_data["kind"], "notes")
+
+                kind_body = json.dumps({"kind": "claude"}).encode("utf-8")
+                k_req = urllib.request.Request(
+                    f"{base}/api/files/{fid}/kind",
+                    data=kind_body,
+                    method="POST",
+                    headers={"Content-Type": "application/json", "X-Chronicle-Token": srv.session_token},
+                )
+                with urllib.request.urlopen(k_req) as resp:
+                    self.assertEqual(resp.status, 200)
+
+                # 5. Finish digests sources and writes .intake_manifest.json
+                fin_body = json.dumps({
+                    "github_user": "",
+                    "git_dirs": [],
+                    "notes_dirs": [],
+                    "include_claude_code": False,
+                    "banner_scene": "observatory",
+                }).encode("utf-8")
+                f_req = urllib.request.Request(
+                    base + "/api/finish",
+                    data=fin_body,
+                    method="POST",
+                    headers={"Content-Type": "application/json", "X-Chronicle-Token": srv.session_token},
+                )
+                with urllib.request.urlopen(f_req) as resp:
+                    fin_data = json.loads(resp.read().decode("utf-8"))
+                self.assertTrue(fin_data["ok"])
+                self.assertEqual(fin_data["counts"]["chats_total"], 1)
+                self.assertEqual(fin_data["counts"]["notes_total"], 1)
+                self.assertTrue((out_dir / "digest.json").is_file())
+                manifest = json.loads((out_dir / ".intake_manifest.json").read_text(encoding="utf-8"))
+                self.assertEqual(manifest["banner_scene"], "observatory")
+                self.assertTrue(srv.done_event.wait(timeout=2.0))
+            finally:
+                srv.shutdown()
+                t.join(timeout=2.0)
+                srv.server_close()
 
     def test_zero_personal_data_in_repo(self) -> None:
         forbidden = [

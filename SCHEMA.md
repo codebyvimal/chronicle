@@ -92,12 +92,28 @@ When updating an existing `chronicle.json` with newer exports:
 
 ---
 
-## 7. Quick Reference: Minimal Valid Document
+## 7. Optional `theme.banner` Configuration
+
+Every compiled monograph renders a procedural, Bayer-dithered pixel-art diorama banner above the masthead (auto-matched from your work if omitted):
+
+| Field | Allowed Values | Purpose |
+|---|---|---|
+| `scene` | `desk`, `observatory`, `greenhouse`, `harbor`, `ridge`, `library`, `none` | Default pixel-art world (`none` hides the banner cleanly). |
+| `time` | `auto`, `day`, `dusk`, `night` | Optional lighting hint (`auto` follows light/dark theme). |
+| `seed` | string or integer | Optional deterministic seed for starfield / cloud placement. |
+
+## 8. Quick Reference: Minimal Valid Document
 
 ```json
 {
   "schema_version": "1.0",
   "generated_at": "2026-06-15",
+  "theme": {
+    "default_mode": "light",
+    "banner": {
+      "scene": "desk"
+    }
+  },
   "profile": {
     "name": "Alex Rivera",
     "handle": "@alexr",

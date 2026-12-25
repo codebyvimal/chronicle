@@ -19,6 +19,8 @@ _VALID_LAYOUTS = {"featured", "parts", "ledger"}
 _VALID_POLARITIES = {"pivot", "milestone", "friction", "spark"}
 _VALID_BEAT_KINDS = {"context", "friction", "spark", "shift", "outcome"}
 _VALID_INSIGHT_KINDS = {"strength", "trap", "principle", "trajectory"}
+_VALID_BANNER_SCENES = {"desk", "observatory", "greenhouse", "harbor", "ridge", "library", "none"}
+_VALID_BANNER_TIMES = {"auto", "day", "dusk", "night"}
 
 # Privacy leak detectors for public projection
 _EMAIL_RE = re.compile(r"\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b")
@@ -201,6 +203,21 @@ def validate_chronicle(
                 errors.append("theme.default_mode must be 'light' or 'dark'")
             if theme.get("accent") is not None and not _HEX_RE.match(str(theme["accent"])):
                 errors.append("theme.accent must be a #RRGGBB hex color")
+            banner = theme.get("banner")
+            if banner is not None:
+                if not isinstance(banner, dict):
+                    errors.append("theme.banner must be an object")
+                else:
+                    if banner.get("scene") is not None and banner.get("scene") not in _VALID_BANNER_SCENES:
+                        errors.append(
+                            f"theme.banner.scene must be one of {sorted(_VALID_BANNER_SCENES)}"
+                        )
+                    if banner.get("time") is not None and banner.get("time") not in _VALID_BANNER_TIMES:
+                        errors.append(
+                            f"theme.banner.time must be one of {sorted(_VALID_BANNER_TIMES)}"
+                        )
+                    if banner.get("seed") is not None and not isinstance(banner.get("seed"), (str, int)):
+                        errors.append("theme.banner.seed must be a string or integer")
 
     # Profile
     profile = data.get("profile")

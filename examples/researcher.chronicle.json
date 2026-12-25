@@ -4,7 +4,10 @@
   "last_source_date": "2026-06-12",
   "theme": {
     "default_mode": "light",
-    "accent": "#2C4A6E"
+    "accent": "#2C4A6E",
+    "banner": {
+      "scene": "observatory"
+    }
   },
   "profile": {
     "name": "Dr. Arjun Rao",

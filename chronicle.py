@@ -15,7 +15,36 @@ from engine import __version__
 from engine.build_site import build_site
 from engine.digest import run_digest
 from engine.inspect_source import inspect_ids
+from engine.intake import run_intake
 from engine.validate import load_json, validate_chronicle
+
+
+def _cmd_intake(args: argparse.Namespace) -> int:
+    result = run_intake(
+        args.out,
+        port=args.port,
+        open_browser=not args.no_open,
+        timeout=args.timeout,
+    )
+    status = result.get("status")
+    if status == "finished" and result.get("ok"):
+        counts = result.get("counts") or {}
+        print(f"Manifest written: {result['manifest_path']}")
+        print(f"Digest written:   {result['digest_path']}")
+        print(
+            "Summary: "
+            f"{counts.get('chats_total', 0)} chats, "
+            f"{counts.get('notes_total', 0)} notes, "
+            f"{counts.get('repos_local', 0) + counts.get('repos_github', 0)} repos, "
+            f"{counts.get('overlap_clusters', 0)} overlap clusters, "
+            f"banner={result.get('banner_scene', 'auto')}"
+        )
+        return 0
+    if status == "cancelled":
+        print("Intake cancelled by user.", file=sys.stderr)
+        return 2
+    print("Intake timed out before submission.", file=sys.stderr)
+    return 3
 
 
 def _cmd_digest(args: argparse.Namespace) -> int:
@@ -91,6 +120,13 @@ def main(argv: list[str] | None = None) -> int:
     )
     parser.add_argument("--version", action="version", version=f"chronicle {__version__}")
     sub = parser.add_subparsers(dest="command", required=True)
+
+    p_int = sub.add_parser("intake", help="Launch local HTML upload studio to collect exports and digest them.")
+    p_int.add_argument("--out", required=True, help="Output directory for uploads, digest.json, and .intake_manifest.json.")
+    p_int.add_argument("--port", type=int, default=0, help="Local port (0 picks an available port).")
+    p_int.add_argument("--no-open", action="store_true", help="Do not automatically open the browser.")
+    p_int.add_argument("--timeout", type=int, default=900, help="Idle timeout in seconds (0 disables timeout).")
+    p_int.set_defaults(func=_cmd_intake)
 
     p_dig = sub.add_parser("digest", help="Deterministically digest raw exports into a compact digest.json.")
     p_dig.add_argument("--claude", action="append", default=[], help="Claude export .zip, conversations.json, or .md folder.")
