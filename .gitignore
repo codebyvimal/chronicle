@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+dist/
+output/
+sources/
+*.private.html
+.digest_index.json
+digest.json
+.DS_Store

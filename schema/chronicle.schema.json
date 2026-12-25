@@ -1,0 +1,297 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/chronicle-spec/chronicle/schema/chronicle.schema.json",
+  "title": "Chronicle Data Contract",
+  "description": "Domain-neutral schema for compiling personal AI chats, notes, and work artifacts into a single-file editorial monograph.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "generated_at",
+    "profile",
+    "work_groups",
+    "chapters",
+    "moments",
+    "works"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "generated_at": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "last_source_date": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "theme": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "default_mode": {
+          "enum": ["light", "dark"]
+        },
+        "accent": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$"
+        }
+      }
+    },
+    "profile": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "tagline", "period"],
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "handle": { "type": "string" },
+        "tagline": { "type": "string", "minLength": 1 },
+        "period": { "type": "string", "minLength": 1 },
+        "location": { "type": "string" },
+        "links": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/link" }
+        },
+        "summary_stats": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["label", "value"],
+            "properties": {
+              "label": { "type": "string", "minLength": 1 },
+              "value": { "type": "string", "minLength": 1 },
+              "visibility": { "$ref": "#/$defs/visibility" }
+            }
+          }
+        }
+      }
+    },
+    "work_groups": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "label", "description", "tone", "layout"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9_-]*$" },
+          "label": { "type": "string", "minLength": 1 },
+          "description": { "type": "string" },
+          "tone": { "enum": ["positive", "highlight", "neutral", "muted"] },
+          "layout": { "enum": ["featured", "parts", "ledger"] },
+          "visibility": { "$ref": "#/$defs/visibility" }
+        }
+      }
+    },
+    "chapters": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "index", "title", "period", "start_date", "end_date", "question", "summary"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9_-]*$" },
+          "index": { "type": "string", "minLength": 1 },
+          "title": { "type": "string", "minLength": 1 },
+          "period": { "type": "string", "minLength": 1 },
+          "start_date": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+          "end_date": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+          "question": { "type": "string" },
+          "summary": { "type": "string" },
+          "visibility": { "$ref": "#/$defs/visibility" }
+        }
+      }
+    },
+    "moments": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "chapter_id", "date", "polarity", "title", "beats", "sources", "visibility"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9_-]*$" },
+          "chapter_id": { "type": "string" },
+          "date": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+          "end_date": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+          "date_confidence": { "type": "string" },
+          "polarity": { "enum": ["pivot", "milestone", "friction", "spark"] },
+          "title": { "type": "string", "minLength": 1 },
+          "beats": {
+            "type": "array",
+            "minItems": 1,
+            "items": { "$ref": "#/$defs/beat" }
+          },
+          "quote": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["text"],
+            "properties": {
+              "text": { "type": "string", "minLength": 1 },
+              "visibility": { "$ref": "#/$defs/visibility" }
+            }
+          },
+          "highlight_win": { "type": "boolean" },
+          "delta_badge": { "type": "string" },
+          "tags": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "work_ids": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "sources": {
+            "type": "array",
+            "items": { "$ref": "#/$defs/source" }
+          },
+          "visibility": { "$ref": "#/$defs/visibility" },
+          "public_override": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "title": { "type": "string", "minLength": 1 },
+              "beats": {
+                "type": "array",
+                "minItems": 1,
+                "items": { "$ref": "#/$defs/beat" }
+              }
+            }
+          },
+          "locked": { "type": "boolean" }
+        }
+      }
+    },
+    "works": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "group_id", "name", "date", "summary", "visibility"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9_-]*$" },
+          "group_id": { "type": "string" },
+          "chapter_id": { "type": "string" },
+          "name": { "type": "string", "minLength": 1 },
+          "date": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+          "date_range": { "type": "string" },
+          "summary": { "type": "string", "minLength": 1 },
+          "outcome": { "type": "string" },
+          "reusable_highlight": { "type": "string" },
+          "stack": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "tags": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "metrics": { "type": "string" },
+          "links": {
+            "type": "array",
+            "items": { "$ref": "#/$defs/link" }
+          },
+          "origin_moment_id": { "type": "string" },
+          "visibility": { "$ref": "#/$defs/visibility" },
+          "locked": { "type": "boolean" }
+        }
+      }
+    },
+    "insights": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "section_label": { "type": "string" },
+        "comparison": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["title", "before_label", "after_label", "rows"],
+          "properties": {
+            "title": { "type": "string", "minLength": 1 },
+            "before_label": { "type": "string", "minLength": 1 },
+            "after_label": { "type": "string", "minLength": 1 },
+            "rows": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["dimension", "before", "after"],
+                "properties": {
+                  "dimension": { "type": "string", "minLength": 1 },
+                  "before": { "type": "string", "minLength": 1 },
+                  "after": { "type": "string", "minLength": 1 },
+                  "visibility": { "$ref": "#/$defs/visibility" }
+                }
+              }
+            }
+          }
+        },
+        "notes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "kind", "title", "detail", "visibility"],
+            "properties": {
+              "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9_-]*$" },
+              "kind": { "enum": ["strength", "trap", "principle", "trajectory"] },
+              "title": { "type": "string", "minLength": 1 },
+              "detail": { "type": "string", "minLength": 1 },
+              "antidote": { "type": "string" },
+              "work_ids": {
+                "type": "array",
+                "items": { "type": "string" }
+              },
+              "moment_ids": {
+                "type": "array",
+                "items": { "type": "string" }
+              },
+              "visibility": { "$ref": "#/$defs/visibility" },
+              "locked": { "type": "boolean" }
+            }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "visibility": {
+      "enum": ["public", "private"]
+    },
+    "link": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["label", "url"],
+      "properties": {
+        "label": { "type": "string", "minLength": 1 },
+        "url": {
+          "type": "string",
+          "pattern": "^(https?://|mailto:)"
+        }
+      }
+    },
+    "beat": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "text"],
+      "properties": {
+        "kind": { "enum": ["context", "friction", "spark", "shift", "outcome"] },
+        "label": { "type": "string" },
+        "text": { "type": "string", "minLength": 1 }
+      }
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "ref"],
+      "properties": {
+        "type": { "type": "string", "minLength": 1 },
+        "ref": { "type": "string", "minLength": 1 },
+        "date": { "type": "string" },
+        "visibility": { "$ref": "#/$defs/visibility" }
+      }
+    }
+  }
+}

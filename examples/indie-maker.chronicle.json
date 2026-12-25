@@ -1,0 +1,356 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2026-06-20",
+  "last_source_date": "2026-06-18",
+  "theme": {
+    "default_mode": "light"
+  },
+  "profile": {
+    "name": "Maya Lin",
+    "handle": "@mayalin-dev",
+    "tagline": "Trading bloated roadmaps for calm, finished software you can inspect in five minutes.",
+    "period": "Jan 2025 — Jun 2026",
+    "location": "Portland, OR",
+    "links": [
+      { "label": "GitHub", "url": "https://github.com/example-maya" },
+      { "label": "Website", "url": "https://example.org/maya" }
+    ],
+    "summary_stats": [
+      { "value": "3", "label": "Chapters" },
+      { "value": "7", "label": "Works" },
+      { "value": "142", "label": "Notes digested", "visibility": "private" }
+    ]
+  },
+  "work_groups": [
+    {
+      "id": "live-products",
+      "label": "Live Products",
+      "description": "Finished tools used in production with public repositories.",
+      "tone": "positive",
+      "layout": "featured"
+    },
+    {
+      "id": "oss-kits",
+      "label": "Open-Source Kits",
+      "description": "Focused, reusable components pulled out of larger builds.",
+      "tone": "highlight",
+      "layout": "parts"
+    },
+    {
+      "id": "experiments",
+      "label": "Experiments & Archive",
+      "description": "Smaller prototypes and retired explorations kept for context.",
+      "tone": "muted",
+      "layout": "ledger"
+    }
+  ],
+  "chapters": [
+    {
+      "id": "ch-01",
+      "index": "01",
+      "title": "Small Weekend Builds",
+      "period": "Jan — Jun 2025",
+      "start_date": "2025-01-01",
+      "end_date": "2025-06-30",
+      "question": "Can I actually finish something before Sunday night?",
+      "summary": "Learning to scope software down to one screen and ship without a database."
+    },
+    {
+      "id": "ch-02",
+      "index": "02",
+      "title": "Breaking Down Big Ideas",
+      "period": "Jul — Dec 2025",
+      "start_date": "2025-07-01",
+      "end_date": "2025-12-31",
+      "question": "What happens when a single app gets too heavy?",
+      "summary": "Extracting clean, standalone open-source kits out of an overbuilt productivity suite."
+    },
+    {
+      "id": "ch-03",
+      "index": "03",
+      "title": "Durable Tools & Quiet Craft",
+      "period": "Jan — Jun 2026",
+      "start_date": "2026-01-01",
+      "end_date": "2026-06-30",
+      "question": "Which tools still earn their place after six months?",
+      "summary": "Focusing on offline-first utilities with crisp typography and zero upkeep."
+    }
+  ],
+  "moments": [
+    {
+      "id": "m-01",
+      "chapter_id": "ch-01",
+      "date": "2025-02-11",
+      "polarity": "spark",
+      "title": "Tired of Losing Saved Recipes in Tabs",
+      "beats": [
+        { "kind": "spark", "text": "Kept 60 browser tabs open for cooking notes and never opened half of them." },
+        { "kind": "shift", "text": "Wrote a plain Markdown parser that compiles a folder into one printable card deck." },
+        { "kind": "outcome", "text": "Published PantryDeck in two evenings; still used every weekend." }
+      ],
+      "work_ids": ["w-01"],
+      "sources": [
+        { "type": "git", "ref": "github.com/example-maya/pantrydeck", "date": "2025-02-11" },
+        { "type": "notes", "ref": "Sunday kitchen friction note", "date": "2025-02-09" }
+      ],
+      "visibility": "public",
+      "highlight_win": true,
+      "delta_badge": "2d spark → ship"
+    },
+    {
+      "id": "m-02",
+      "chapter_id": "ch-01",
+      "date": "2025-04-03",
+      "polarity": "friction",
+      "title": "Exhausted After Chasing Three Side Projects",
+      "beats": [
+        { "kind": "friction", "text": "Split evenings across a sync server, a mobile app, and a newsletter redesign—shipping none of them." },
+        { "kind": "shift", "text": "Closed two branches and wrote down a one-active-build rule for the rest of spring." },
+        { "kind": "outcome", "text": "Finished the CLI bookmark exporter the following weekend." }
+      ],
+      "quote": {
+        "text": "Half-finished ambition feels heavier than doing nothing at all.",
+        "visibility": "private"
+      },
+      "work_ids": ["w-06"],
+      "sources": [
+        { "type": "journal", "ref": "Private spring reset entry", "date": "2025-04-03", "visibility": "private" },
+        { "type": "chatgpt", "ref": "Simplifying side project scope", "date": "2025-04-03" }
+      ],
+      "visibility": "public",
+      "public_override": {
+        "title": "Cutting Scope to One Active Build",
+        "beats": [
+          { "kind": "context", "text": "Splitting nights across three prototypes stalled momentum." },
+          { "kind": "shift", "text": "Consolidated to a single active project rule and archived the rest." },
+          { "kind": "outcome", "text": "Shipped the bookmark CLI cleanly the next weekend." }
+        ]
+      }
+    },
+    {
+      "id": "m-03",
+      "chapter_id": "ch-01",
+      "date": "2025-06-14",
+      "polarity": "friction",
+      "title": "Rough Launch Review & Stepping Back",
+      "beats": [
+        { "kind": "friction", "text": "Took critical feedback on a rushed prototype personally and felt stuck for a week." },
+        { "kind": "outcome", "text": "Paused publishing for ten days to rest and rethink what problems actually mattered." }
+      ],
+      "sources": [
+        { "type": "journal", "ref": "Private June reflection", "date": "2025-06-14", "visibility": "private" }
+      ],
+      "visibility": "private"
+    },
+    {
+      "id": "m-04",
+      "chapter_id": "ch-02",
+      "date": "2025-08-22",
+      "polarity": "pivot",
+      "title": "Unbundling a Heavy Workspace App",
+      "beats": [
+        { "kind": "friction", "text": "A monolithic calendar-plus-notes prototype became painful to maintain and too slow on older laptops." },
+        { "kind": "shift", "text": "Extracted its two genuinely loved pieces—a keyboard palette and a CSV timeline parser—into tiny standalone kits." },
+        { "kind": "outcome", "text": "Both libraries gained outside contributors while the monolith retired gracefully." }
+      ],
+      "work_ids": ["w-03", "w-04", "w-07"],
+      "sources": [
+        { "type": "git", "ref": "github.com/example-maya/cmd-palette-mini", "date": "2025-08-22" },
+        { "type": "claude", "ref": "Unbundling workspace architecture", "date": "2025-08-19" }
+      ],
+      "visibility": "public",
+      "highlight_win": true,
+      "delta_badge": "3d pivot → kits"
+    },
+    {
+      "id": "m-05",
+      "chapter_id": "ch-02",
+      "date": "2025-11-05",
+      "polarity": "milestone",
+      "title": "First External Team Adopts Command Palette",
+      "beats": [
+        { "kind": "context", "text": "A small documentation team opened a PR adding RTL arrow-key navigation." },
+        { "kind": "outcome", "text": "Merged v1.2 with zero runtime dependencies and documented keyboard accessibility." }
+      ],
+      "work_ids": ["w-03"],
+      "sources": [
+        { "type": "github", "ref": "cmd-palette-mini release v1.2", "date": "2025-11-05" }
+      ],
+      "visibility": "public",
+      "highlight_win": true
+    },
+    {
+      "id": "m-06",
+      "chapter_id": "ch-03",
+      "date": "2026-02-18",
+      "polarity": "milestone",
+      "title": "Shipping FieldPrint for Offline Readers",
+      "beats": [
+        { "kind": "spark", "text": "Wanted clean PDF zine exports straight from Markdown without headless browser bloat." },
+        { "kind": "outcome", "text": "Released FieldPrint CLI with CSS Paged Media presets and 18 template themes." }
+      ],
+      "work_ids": ["w-02"],
+      "sources": [
+        { "type": "git", "ref": "github.com/example-maya/fieldprint", "date": "2026-02-18" }
+      ],
+      "visibility": "public",
+      "highlight_win": true
+    },
+    {
+      "id": "m-07",
+      "chapter_id": "ch-03",
+      "date": "2026-06-18",
+      "polarity": "spark",
+      "title": "Quiet Quarter Ahead",
+      "beats": [
+        { "kind": "context", "text": "Only maintaining two live tools and reading deeply on typography systems." },
+        { "kind": "outcome", "text": "Low stress, predictable weekends, and zero abandoned drafts piling up." }
+      ],
+      "sources": [
+        { "type": "notes", "ref": "Mid-year review", "date": "2026-06-18" }
+      ],
+      "visibility": "public"
+    }
+  ],
+  "works": [
+    {
+      "id": "w-01",
+      "group_id": "live-products",
+      "chapter_id": "ch-01",
+      "name": "PantryDeck",
+      "date": "2025-02-11",
+      "summary": "Turns a folder of Markdown recipes into a printable, searchable offline card deck.",
+      "outcome": "Used weekly · 420 stars",
+      "stack": ["Python", "HTML", "CSS"],
+      "metrics": "28 commits",
+      "links": [{ "label": "GitHub", "url": "https://github.com/example-maya/pantrydeck" }],
+      "origin_moment_id": "m-01",
+      "visibility": "public"
+    },
+    {
+      "id": "w-02",
+      "group_id": "live-products",
+      "chapter_id": "ch-03",
+      "name": "FieldPrint",
+      "date": "2026-02-18",
+      "summary": "Static Markdown-to-zine generator with clean print typography and zero server setup.",
+      "outcome": "v1.4 live",
+      "stack": ["Python", "Print CSS"],
+      "metrics": "64 commits",
+      "links": [{ "label": "GitHub", "url": "https://github.com/example-maya/fieldprint" }],
+      "origin_moment_id": "m-06",
+      "visibility": "public"
+    },
+    {
+      "id": "w-03",
+      "group_id": "oss-kits",
+      "chapter_id": "ch-02",
+      "name": "cmd-palette-mini",
+      "date": "2025-08-22",
+      "summary": "Keyboard-first command palette extracted from an older workspace prototype.",
+      "reusable_highlight": "Accessible 4 KB vanilla JS fuzzy-search command palette with RTL support.",
+      "stack": ["JavaScript", "ARIA"],
+      "metrics": "31 commits",
+      "links": [{ "label": "GitHub", "url": "https://github.com/example-maya/cmd-palette-mini" }],
+      "origin_moment_id": "m-04",
+      "visibility": "public"
+    },
+    {
+      "id": "w-04",
+      "group_id": "oss-kits",
+      "chapter_id": "ch-02",
+      "name": "csv-timeline",
+      "date": "2025-08-29",
+      "summary": "Tiny parser turning messy spreadsheets into clean chronological JSON ranges.",
+      "reusable_highlight": "Zero-dep date normalizer and overlap interval grouper in 180 lines.",
+      "stack": ["Python"],
+      "metrics": "19 commits",
+      "links": [{ "label": "GitHub", "url": "https://github.com/example-maya/csv-timeline" }],
+      "origin_moment_id": "m-04",
+      "visibility": "public"
+    },
+    {
+      "id": "w-05",
+      "group_id": "experiments",
+      "chapter_id": "ch-01",
+      "name": "Color Contrast Scratchpad",
+      "date": "2025-01-19",
+      "summary": "Single-file WCAG luminance checker built while picking paper palettes.",
+      "stack": ["HTML", "JS"],
+      "metrics": "6 commits",
+      "visibility": "public"
+    },
+    {
+      "id": "w-06",
+      "group_id": "experiments",
+      "chapter_id": "ch-01",
+      "name": "Bookmark CLI Exporter",
+      "date": "2025-04-12",
+      "summary": "Exports browser SQLite bookmarks straight into tagged Markdown files.",
+      "stack": ["Python", "SQLite"],
+      "metrics": "11 commits",
+      "links": [{ "label": "GitHub", "url": "https://github.com/example-maya/bm-export" }],
+      "origin_moment_id": "m-02",
+      "visibility": "public"
+    },
+    {
+      "id": "w-07",
+      "group_id": "experiments",
+      "chapter_id": "ch-02",
+      "name": "Workspace Monolith (Retired)",
+      "date": "2025-07-04",
+      "summary": "Ambitious all-in-one planner retired after extracting its two strongest kits.",
+      "stack": ["TypeScript"],
+      "metrics": "52 commits",
+      "visibility": "private"
+    }
+  ],
+  "insights": {
+    "section_label": "Insights",
+    "comparison": {
+      "title": "How My Building Style Shifted",
+      "before_label": "Early 2025",
+      "after_label": "Mid 2026",
+      "rows": [
+        {
+          "dimension": "Project Scope",
+          "before": "Full-stack suites with auth and sync before validating demand.",
+          "after": "Single-file offline utilities shippable in one weekend.",
+          "visibility": "public"
+        },
+        {
+          "dimension": "Abandoned Code",
+          "before": "Left big repos sitting in silence with guilt.",
+          "after": "Unbundle the strongest reusable module and archive the rest.",
+          "visibility": "public"
+        },
+        {
+          "dimension": "Energy Budget",
+          "before": "Three competing projects every weeknight.",
+          "after": "One active build at a time; quiet maintenance on shipped work.",
+          "visibility": "private"
+        }
+      ]
+    },
+    "notes": [
+      {
+        "id": "i-01",
+        "kind": "principle",
+        "title": "Extract the Part, Retire the Shell",
+        "detail": "Even overbuilt prototypes usually contain one sharp, reusable idea worth sharing as a standalone kit.",
+        "work_ids": ["w-03", "w-04"],
+        "moment_ids": ["m-04"],
+        "visibility": "public"
+      },
+      {
+        "id": "i-02",
+        "kind": "trap",
+        "title": "Designing Sync Before Writing the Reader",
+        "detail": "Adding cloud infrastructure too early repeatedly stalled momentum during 2025.",
+        "antidote": "Ship the plain-file local version first; only add sync after 30 days of personal use.",
+        "moment_ids": ["m-02"],
+        "visibility": "private"
+      }
+    ]
+  }
+}

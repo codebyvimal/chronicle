@@ -1,0 +1,233 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2026-06-20",
+  "last_source_date": "2026-06-12",
+  "theme": {
+    "default_mode": "light",
+    "accent": "#2C4A6E"
+  },
+  "profile": {
+    "name": "Dr. Arjun Rao",
+    "handle": "@arjun-nlp",
+    "tagline": "Investigating compact retrieval architectures, honest evaluation suites, and readable technical prose.",
+    "period": "Mar 2024 — Jun 2026",
+    "location": "Bengaluru, IN",
+    "links": [
+      { "label": "Scholar", "url": "https://example.org/arjun-scholar" },
+      { "label": "GitHub", "url": "https://github.com/example-arjun" }
+    ]
+  },
+  "work_groups": [
+    {
+      "id": "papers-models",
+      "label": "Papers & Models",
+      "description": "Peer-reviewed manuscripts, preprints, and open model checkpoints.",
+      "tone": "positive",
+      "layout": "featured"
+    },
+    {
+      "id": "datasets",
+      "label": "Datasets & Benchmarks",
+      "description": "Reproducible evaluation corpora and scoring harnesses.",
+      "tone": "highlight",
+      "layout": "parts"
+    },
+    {
+      "id": "essays-talks",
+      "label": "Essays & Talks",
+      "description": "Selected reading notes, seminar slides, and technical explainers.",
+      "tone": "neutral",
+      "layout": "ledger"
+    }
+  ],
+  "chapters": [
+    {
+      "id": "ch-r1",
+      "index": "01",
+      "title": "Sparse Retrieval Foundations",
+      "period": "Mar 2024 — Dec 2024",
+      "start_date": "2024-03-01",
+      "end_date": "2024-12-31",
+      "question": "Where do lexical baselines still outperform dense vectors?",
+      "summary": "Systematic ablations across long technical manuals and multilingual queries."
+    },
+    {
+      "id": "ch-r2",
+      "index": "02",
+      "title": "Evaluation Hygiene",
+      "period": "Jan — Dec 2025",
+      "start_date": "2025-01-01",
+      "end_date": "2025-12-31",
+      "question": "How often do benchmark scores measure leakage rather than reasoning?",
+      "summary": "Auditing citation faithfulness and publishing clean contamination-checked splits."
+    },
+    {
+      "id": "ch-r3",
+      "index": "03",
+      "title": "Compact Local Pipelines",
+      "period": "Jan — Jun 2026",
+      "start_date": "2026-01-01",
+      "end_date": "2026-06-30",
+      "question": "What retrieval quality fits comfortably inside a laptop memory budget?",
+      "summary": "Quantized hybrid indexing and public teaching notes for graduate seminars."
+    }
+  ],
+  "moments": [
+    {
+      "id": "rm-01",
+      "chapter_id": "ch-r1",
+      "date": "2024-05-14",
+      "polarity": "spark",
+      "title": "BM25 Surprisingly Strong on Error Logs",
+      "beats": [
+        { "kind": "spark", "text": "Noticed dense embeddings routinely blurred stack-trace identifiers during debugging lookups." },
+        { "kind": "outcome", "text": "Published an empirical benchmark comparing hybrid fusion across 12,000 log queries." }
+      ],
+      "work_ids": ["rw-01"],
+      "sources": [{ "type": "notes", "ref": "Lab notebook #14", "date": "2024-05-14" }],
+      "visibility": "public"
+    },
+    {
+      "id": "rm-02",
+      "chapter_id": "ch-r1",
+      "date": "2024-11-08",
+      "polarity": "milestone",
+      "title": "Hybrid Reranker Paper Accepted",
+      "beats": [
+        { "kind": "context", "text": "Submitted minimal-parameter late-interaction ablation with full training scripts." },
+        { "kind": "outcome", "text": "Accepted to workshop proceedings with open checkpoints and reproduction instructions." }
+      ],
+      "work_ids": ["rw-01"],
+      "sources": [{ "type": "git", "ref": "github.com/example-arjun/hybrid-log-retrieval", "date": "2024-11-08" }],
+      "visibility": "public",
+      "highlight_win": true
+    },
+    {
+      "id": "rm-03",
+      "chapter_id": "ch-r2",
+      "date": "2025-04-22",
+      "polarity": "pivot",
+      "title": "Shifting Focus to Citation Grounding",
+      "beats": [
+        { "kind": "context", "text": "Evaluated five popular summarization suites and discovered frequent unsupported attributions." },
+        { "kind": "shift", "text": "Moved lab time from leaderboard tuning toward verifiable claim-level scoring." },
+        { "kind": "outcome", "text": "Released CiteCheck-1K corpus for transparent evaluation." }
+      ],
+      "work_ids": ["rw-03"],
+      "sources": [{ "type": "notes", "ref": "Audit memo on attribution drift", "date": "2025-04-22" }],
+      "visibility": "public",
+      "highlight_win": true
+    },
+    {
+      "id": "rm-04",
+      "chapter_id": "ch-r2",
+      "date": "2025-09-30",
+      "polarity": "spark",
+      "title": "Explainer Essay on Leakage Audits",
+      "beats": [
+        { "kind": "context", "text": "Distilled six months of dataset hygiene checklists into a concise visual walkthrough." },
+        { "kind": "outcome", "text": "Adopted as reading material in two graduate NLP courses." }
+      ],
+      "work_ids": ["rw-05"],
+      "sources": [{ "type": "notes", "ref": "Essay draft v3", "date": "2025-09-30" }],
+      "visibility": "public"
+    },
+    {
+      "id": "rm-05",
+      "chapter_id": "ch-r3",
+      "date": "2026-04-09",
+      "polarity": "milestone",
+      "title": "Quantized Local Search Pipeline Released",
+      "beats": [
+        { "kind": "context", "text": "Combined binary quantization with lexical pre-filtering for sub-100ms laptop search." },
+        { "kind": "outcome", "text": "Packaged reproducible weights and benchmark harness under MIT license." }
+      ],
+      "work_ids": ["rw-02", "rw-04"],
+      "sources": [{ "type": "git", "ref": "github.com/example-arjun/pocket-hybrid", "date": "2026-04-09" }],
+      "visibility": "public",
+      "highlight_win": true
+    }
+  ],
+  "works": [
+    {
+      "id": "rw-01",
+      "group_id": "papers-models",
+      "chapter_id": "ch-r1",
+      "name": "When Exact Tokens Matter: Hybrid Retrieval for Logs",
+      "date": "2024-11-08",
+      "summary": "Controlled ablation comparing lexical, dense, and late-interaction retrievers on software diagnostics.",
+      "outcome": "Workshop Paper · Open Code",
+      "stack": ["PyTorch", "BM25", "FAISS"],
+      "metrics": "12k queries",
+      "links": [{ "label": "Preprint", "url": "https://example.org/preprint-hybrid-logs" }],
+      "origin_moment_id": "rm-01",
+      "visibility": "public"
+    },
+    {
+      "id": "rw-02",
+      "group_id": "papers-models",
+      "chapter_id": "ch-r3",
+      "name": "PocketHybrid Checkpoint Family",
+      "date": "2026-04-09",
+      "summary": "Compact 4-bit hybrid index pipeline tuned for single-laptop retrieval across 500k passages.",
+      "outcome": "82ms p95 · 480 MB RAM",
+      "stack": ["Rust", "Python", "ONNX"],
+      "metrics": "v0.9",
+      "links": [{ "label": "GitHub", "url": "https://github.com/example-arjun/pocket-hybrid" }],
+      "origin_moment_id": "rm-05",
+      "visibility": "public"
+    },
+    {
+      "id": "rw-03",
+      "group_id": "datasets",
+      "chapter_id": "ch-r2",
+      "name": "CiteCheck-1K",
+      "date": "2025-05-18",
+      "summary": "Human-annotated attribution benchmark pairing claims with exact supporting spans.",
+      "reusable_highlight": "Drop-in JSONL evaluator scoring unsupported vs. entailed citations in 15 seconds.",
+      "stack": ["JSONL", "Python"],
+      "metrics": "1,040 pairs",
+      "links": [{ "label": "Dataset", "url": "https://example.org/citecheck-1k" }],
+      "origin_moment_id": "rm-03",
+      "visibility": "public"
+    },
+    {
+      "id": "rw-04",
+      "group_id": "datasets",
+      "chapter_id": "ch-r3",
+      "name": "LocalRAG-Bench",
+      "date": "2026-03-11",
+      "summary": "Latency, memory, and recall harness specifically targeting CPU-only laptops.",
+      "reusable_highlight": "Reproducible benchmark runner reporting Recall@10 alongside peak RSS memory.",
+      "stack": ["Python", "SQLite"],
+      "metrics": "4 corpora",
+      "links": [{ "label": "GitHub", "url": "https://github.com/example-arjun/localrag-bench" }],
+      "origin_moment_id": "rm-05",
+      "visibility": "public"
+    },
+    {
+      "id": "rw-05",
+      "group_id": "essays-talks",
+      "chapter_id": "ch-r2",
+      "name": "A Short Checklist for Benchmark Leakage",
+      "date": "2025-09-30",
+      "summary": "Practical guide to spotting n-gram overlap and silent split drift before publishing.",
+      "stack": ["Essay"],
+      "metrics": "8 min read",
+      "links": [{ "label": "Read", "url": "https://example.org/leakage-checklist" }],
+      "visibility": "public"
+    },
+    {
+      "id": "rw-06",
+      "group_id": "essays-talks",
+      "chapter_id": "ch-r3",
+      "name": "Seminar: Why Small Indexes Still Win",
+      "date": "2026-06-12",
+      "summary": "Annotated slides from a guest lecture on latency budgets and retrieval simplicity.",
+      "stack": ["Slides"],
+      "metrics": "42 slides",
+      "links": [{ "label": "Slides", "url": "https://example.org/small-indexes-slides" }],
+      "visibility": "public"
+    }
+  ]
+}
